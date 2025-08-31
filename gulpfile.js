@@ -21,6 +21,19 @@ function css_style(done) {
     done();
 }
 
+function css_build(done) {
+    gulp.src('./scss/main.scss')
+      .pipe(concat('style.scss'))
+      .pipe(sass({
+          errorLogToConsole: true,
+          outputStyle: 'compressed'
+      }))
+      .on('error', console.error.bind(console))
+      .pipe(rename('style.css'))
+      .pipe(gulp.dest('./css'));
+    done();
+}
+
 // ** - все папки; * - все файлы
 
 function watchFiles() {
@@ -47,4 +60,6 @@ function browserReload(done) {
 
 gulp.task('default', gulp.parallel(css_style, watchFiles, sync));
 
+// Задача для продакшена (без sourcemaps и browserSync)
+gulp.task('build', gulp.series(css_build));
 // gulp.task(css_style);
